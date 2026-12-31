@@ -253,7 +253,7 @@ const LIVROS=[
   "d": "1115"
  }
 ];
-const $=(s,r=document)=>r.querySelector(s),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,cel=innerWidth<=860?'-cel':'';
+const $=(s,r=document)=>r.querySelector(s),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,emPe=matchMedia('(max-width:860px) and (max-aspect-ratio:1/1)');let cel=emPe.matches?'-cel':'';
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],nn=n=>String(n).padStart(2,'0');
 /* aula: uma pergunta de cada professor, com a resposta tirada da própria aula */
 const AULAS=[
@@ -293,6 +293,16 @@ res.addEventListener('playing',()=>{if(sec.dataset.e!=='toca'){res.pause();retur
 $('#ops').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tocar(+b.dataset.n===AULAS[at].r?'Isso mesmo. Veja por quê.':'Não é bem assim. Veja.')});
 $('#turma').addEventListener('click',e=>{const b=e.target.closest('button');if(b)abrir(+b.dataset.i,true)});
 res.addEventListener('timeupdate',()=>{if(sec.dataset.e!=='toca'||!sec.classList.contains('tocando'))return;const l=AULAS[at].l.find(([x,y])=>res.currentTime>=x&&res.currentTime<y);$('#leg').textContent=l?l[2]:''});
+/* girou o aparelho ou mudou a janela: troca o corte do vídeo e continua do mesmo ponto */
+let giro=0,ponto=null;
+emPe.addEventListener('change',()=>{
+  cel=emPe.matches?'-cel':'';const g=++giro,a=AULAS[at],e=sec.dataset.e;if(ponto===null)ponto=res.currentTime;
+  sec.classList.remove('tocando');esp.poster=`/t27/img/p-${a.k}${cel}.webp`;esp.src=src(a.k,'-e');if(e==='pergunta'&&!calmo)esp.play().catch(()=>{});
+  res.src=src(a.k);res.preload='auto';
+  if(e==='pergunta'){ponto=null;return}
+  const volta=()=>{if(g!==giro)return;const p=ponto;ponto=null;if(sec.dataset.e==='pergunta')return;res.currentTime=p;if(sec.dataset.e==='toca')res.play().catch(x=>{if(x.name!=='AbortError')acabar()});else res.addEventListener('seeked',()=>{if(g===giro&&sec.dataset.e==='fim')sec.classList.add('tocando')},{once:true})};
+  res.addEventListener('loadedmetadata',volta,{once:true});
+});
 const seguinte=()=>{for(let n=1;n<=AULAS.length;n++){const i=(at+n)%AULAS.length;if(!vistas.has(i))return i}return -1};
 function acabar(semFoco){
   if(sec.dataset.e!=='toca')return;vez++;clearTimeout(lento);res.pause();vistas.add(at);rostos[at].classList.add('feita');const a=AULAS[at],s=seguinte();
@@ -331,7 +341,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.c
 const P=[
 ['carlos','carlos','Teólogo e advogado','Fundador da Power Church e autor de sete livros. Pós-graduado em Teologia Bíblica e Sistemática pelo Mackenzie, com MBA em Gestão Estratégica de Negócios e extensão em empreendedorismo no Babson College, nos Estados Unidos.'],
 ['dany','dany','Pedagoga e escritora','Fundadora da Power Church. Pós-graduada em Teologia Sistemática pelo Mackenzie e especialista em Psicopedagogia, Neuropsicologia e Docência do Ensino Superior. Tem MBA em Gestão Estratégica de Negócios pelo IBMEC.'],
-['luis','luis','Mestre em Teologia','Coordenador do curso e autor dos livros de cada disciplina. Mestre em Teologia pela FABAPAR e especialista em Teologia Sistemática pelo Mackenzie. Também é engenheiro, com MBA em Engenharia da Qualidade.'],
+['luis','luis','Mestre em Teologia','Coordenador do curso, responsável pelos livros das disciplinas. Mestre em Teologia pela FABAPAR e especialista em Teologia Sistemática pelo Mackenzie. Também é engenheiro, com MBA em Engenharia da Qualidade.'],
 ['chris','chris','Teólogo','Pós-graduação em Teologia Bíblica e Sistemática pelo Mackenzie e MBA em Inovação e Liderança pela PUC-RS. É bacharel em Direito pela Dom Helder Câmara.'],
 ['q-karla','karla','Especialista em hebraico bíblico','Especialista também em história de Israel. Ensina há mais de 18 anos e já fez mais de 120 viagens de estudo ao país.'],
 ['q-schmitt','schmitt','Pastor e teólogo','Fundador da Escola de Ensino e Treinamento Profético e autor de Escatologia Apostólica. Antes, atuou por 26 anos como consultor industrial.']];
@@ -343,3 +353,5 @@ document.querySelectorAll('.chave button').forEach(b=>b.addEventListener('click'
 const vz=$('.vozes'),fg=[...vz.children];$('#bolas').innerHTML=fg.map(()=>'<i></i>').join('');const bl6=[...$('#bolas').children];
 const marca=()=>{const x=vz.scrollLeft,fim=x+vz.clientWidth>=vz.scrollWidth-4,n=fim&&x>0?fg.length-1:fg.reduce((m,f,i)=>Math.abs(f.offsetLeft-fg[0].offsetLeft-x)<Math.abs(fg[m].offsetLeft-fg[0].offsetLeft-x)?i:m,0);bl6.forEach((b,i)=>b.classList.toggle('on',i===n))};
 vz.addEventListener('scroll',marca,{passive:true});marca();
+/* quem chega por um link para uma parte da página para nela, mesmo com as imagens ainda entrando */
+if(location.hash){const ir=()=>{const e=document.querySelector(location.hash);if(e)e.scrollIntoView({behavior:'instant'})};addEventListener('load',()=>{ir();setTimeout(ir,700)})}
