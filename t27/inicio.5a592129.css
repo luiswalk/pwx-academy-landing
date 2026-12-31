@@ -95,3 +95,14 @@ strong{font-weight:700;color:var(--tinta)}.abre strong,.tm strong,.plat strong,.
 .ensina img{width:100%;height:auto;max-height:none;aspect-ratio:16/8.4;object-fit:cover;object-position:50% 68%;border-radius:22px}
 @media(max-width:860px){.enc{grid-template-columns:1fr;gap:32px}.enc img{aspect-ratio:4/3}.ensina{display:block}.ensina div{grid-template-columns:1fr;padding:0;margin-bottom:32px}.ensina h2{grid-row:auto}.ensina img{aspect-ratio:4/3;object-position:50% 70%}}
 .ensina :focus-visible{outline-color:var(--marrom)}
+
+/* como é estudar aqui: plataforma, encontros e professores num bloco só */
+.aqui{padding:clamp(80px,9vw,140px) var(--l)}.aqui>h2{margin-bottom:clamp(34px,3.6vw,56px)}
+.bento{display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:repeat(2,clamp(260px,23vw,360px));gap:clamp(14px,1.6vw,24px)}
+.bento>*{position:relative;display:block;overflow:hidden;border-radius:22px;background:#120C07;color:#fff;text-decoration:none;min-height:0}
+.bento h3{color:var(--luz);font-size:clamp(24px,2.1vw,34px);font-weight:500;letter-spacing:-.035em;line-height:1.1}.bento p{margin-top:8px;font-size:16px;line-height:1.45;max-width:28em}.bento strong{color:#fff}
+.b1{grid-row:span 2;display:flex!important;flex-direction:column}.b1>div{padding:clamp(24px,2.8vw,44px) clamp(24px,2.8vw,44px) 8px}.b1 span{display:inline-block;margin-top:16px;color:var(--luz);font-weight:500;text-decoration:underline;text-underline-offset:5px}.b1 img{flex:1;min-height:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%}
+.b2 img,.b3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.b2 img{object-position:50% 70%}.b3 img{object-position:50% 62%}
+.b2::after,.b3::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(10,7,4,.9))}.b2>div,.b3>div{position:absolute;z-index:1;left:clamp(22px,2.4vw,36px);right:clamp(22px,2.4vw,36px);bottom:clamp(20px,2.2vw,32px)}.b3 u{color:var(--luz);text-underline-offset:4px}
+.bento a:focus-visible{outline:3px solid var(--marrom);outline-offset:3px}
+@media(max-width:860px){.bento{grid-template-columns:1fr;grid-template-rows:none}.b1{grid-row:auto}.b1 img{flex:none;height:auto;aspect-ratio:1/.95}.b2,.b3{aspect-ratio:4/3.4}}
