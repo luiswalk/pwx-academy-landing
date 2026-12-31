@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /certificado
 Sitemap: https://pwx.academy/sitemap.xml

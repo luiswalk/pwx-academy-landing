@@ -8,7 +8,7 @@ const MARCO={
  horario:'Não. As aulas são gravadas. Cada disciplina abre no prazo dela, contado da sua matrícula, e você assiste quando puder. Só os quatro encontros têm dia e hora.',
  entrar:'Quando eu posso começar?',
  entrarTexto:'Em qualquer dia do ano. A primeira disciplina abre assim que a matrícula é confirmada.',
- formatura:'A primeira turma se formou em 18 de setembro de 2026, em um curso de dois anos. A formatura acontece uma vez por ano.'
+ formatura:'A primeira turma se formou em 18 de setembro de 2026, em um curso de dois anos, e 86 alunos já têm o certificado. A formatura acontece uma vez por ano.'
 };
 FASE=new URLSearchParams(location.search).get('fase')||FASE;
 if(FASE==='marco')document.querySelectorAll('[data-f]').forEach(e=>{if(MARCO[e.dataset.f])e.textContent=MARCO[e.dataset.f]});
@@ -45,7 +45,7 @@ const LIVROS=[
   "n": 3,
   "t": "Teologia e Cultura do Reino",
   "s": "Viver os valores do céu dentro da cultura",
-  "a": "Bispo Carlos Damasceno",
+  "a": "Bp. Carlos Damasceno",
   "q": "O que está na massa?",
   "p": [
    "Todo dia alguma ideia entra na nossa cabeça sem pedir licença. Ela vai crescendo quieta, como o fermento.",
@@ -157,7 +157,7 @@ const LIVROS=[
   "n": 11,
   "t": "Vivendo Meus Processos",
   "s": "O que Deus forma em nós entre a promessa e o propósito",
-  "a": "Bispo Carlos Damasceno",
+  "a": "Bp. Carlos Damasceno",
   "q": "Qual é o seu processo?",
   "p": [
    "Davi foi ungido rei e voltou para o pasto. José sonhou com o governo e acordou no fundo de um poço.",
@@ -199,7 +199,7 @@ const LIVROS=[
   "n": 14,
   "t": "Disciplinas Espirituais",
   "s": "Jejum, votos e oração na vida com Deus",
-  "a": "Bispo Carlos Damasceno",
+  "a": "Bp. Carlos Damasceno",
   "q": "A água está lá. Quem desce o balde?",
   "p": [
    "A vida com Deus não cresce por acidente.",
@@ -260,7 +260,7 @@ const AULAS=[
   l:[[0,1.4,'A história da Redenção'],[1.4,2.95,'não começa em Atos 2.'],[2.95,5.3,'O Pentecostes inaugura uma nova economia'],[5.3,6.29,'de manifestação,'],[6.29,7.71,'mas não apresenta um novo Espírito.'],[7.71,10,'Aquele que desce com poder sobre a igreja'],[10,99,'é o mesmo que pairava sobre as águas no princípio.']]},
  {k:'dany',n:'Bispa Dany Damasceno',c:'a Bispa Dany',d:'Bibliologia',q:'Quem decidiu quais livros entrariam na Bíblia?',o:['Um imperador','Um concílio','A comunidade de fé'],r:2,f:'Os livros foram reconhecidos, e não inventados.',
   l:[[0,2.19,'A resposta é que a comunidade de fé,'],[2.19,3.63,'ao longo dos séculos,'],[3.63,5.13,'sob o guia do Espírito Santo,'],[5.13,7.17,'foi reconhecendo, e não inventando,'],[7.17,9.27,'quais escritos possuíam a marca'],[9.27,99,'da inspiração divina.']]},
- {k:'carlos',n:'Bispo Carlos Damasceno',c:'o Bispo Carlos',d:'Teologia e Cultura do Reino',q:'O Reino de Deus é a igreja?',o:['Sim, é a mesma coisa','É mais do que a igreja'],r:1,f:'O Reino de Deus é maior do que a igreja.',
+ {k:'carlos',n:'Bp. Carlos Damasceno',c:'o Bp. Carlos',d:'Teologia e Cultura do Reino',q:'O Reino de Deus é a igreja?',o:['Sim, é a mesma coisa','É mais do que a igreja'],r:1,f:'O Reino de Deus é maior do que a igreja.',
   l:[[0,1.15,'O Reino de Deus é a igreja?'],[1.15,2.25,'Ei, meu Deus do céu!'],[2.25,4.61,'O Reino de Deus é muito mais do que a igreja.'],[4.61,99,'O Reino de Deus é muito mais complexo.']]},
  {k:'chris',n:'Pr. Chris Leão',c:'o Pr. Chris',d:'Finanças do Reino e Generosidade',q:'O dinheiro é bom ou ruim?',o:['Bom','Ruim','Nenhum dos dois'],r:2,f:'O dinheiro serve, e não manda.',
   l:[[0.01,3.17,'O dinheiro não é moralmente bom ou ruim.'],[3.17,4.12,'Ele é uma ferramenta.'],[4.12,5.82,'Ele existe para ser uma ferramenta'],[5.82,99,'para mim e para você.']]},
@@ -275,35 +275,56 @@ const src=(k,e='')=>`/t27/v/${k}${e}${cel}.mp4`;
 $('#turma').innerHTML=AULAS.map((a,i)=>`<button type="button" data-i="${i}" aria-label="Pergunta com ${a.c}"><img src="/t27/img/r-${a.k}.webp" alt="" width="160" height="160"></button>`).join('');
 const rostos=[...document.querySelectorAll('#turma button')];
 function abrir(i,foco){
-  at=i;const a=AULAS[i];res.pause();est('pergunta');esp.poster=`/t27/img/p-${a.k}${cel}.webp`;esp.src=src(a.k,'-e');if(!calmo)esp.play().catch(()=>{});
+  at=i;vez++;clearTimeout(lento);sec.classList.remove('tocando');const a=AULAS[i];res.pause();est('pergunta');esp.poster=`/t27/img/p-${a.k}${cel}.webp`;esp.src=src(a.k,'-e');if(!calmo)esp.play().catch(()=>{});
   res.src=src(a.k);res.preload='auto';res.setAttribute('aria-label','Trecho de aula com '+a.c);
   $('#quem').textContent=a.n;$('#q').textContent=a.q;$('#ops').innerHTML=a.o.map((o,n)=>`<button type="button" data-n="${n}">${o}</button>`).join('');
   rostos.forEach((r,n)=>{r.setAttribute('aria-pressed',n===i);r.classList.toggle('feita',vistas.has(n))});
   if(foco)$('#q').focus({preventScroll:true});
 }
-function tocar(t){$('#aviso').textContent=t;$('#leg').textContent='';est('toca');esp.pause();res.currentTime=0;res.muted=false;res.play().catch(()=>{res.muted=true;res.play().catch(acabar)})}
+/* a imagem do professor fica na tela até a resposta começar de fato; quem pula antes disso não deixa vídeo rodando atrás */
+let vez=0,lento;
+function tocar(t){
+  const v=++vez,vale=()=>v===vez&&sec.dataset.e==='toca';$('#aviso').textContent=t;$('#leg').textContent='';est('toca');res.currentTime=0;res.muted=false;
+  clearTimeout(lento);lento=setTimeout(()=>{if(vale()&&!sec.classList.contains('tocando'))$('#leg').textContent='Carregando a aula'},1200);
+  res.play().catch(e=>{if(!vale())return;if(e.name==='NotAllowedError'){res.muted=true;res.play().catch(()=>{if(vale())acabar()})}else if(e.name!=='AbortError')acabar()});
+}
+res.addEventListener('playing',()=>{if(sec.dataset.e!=='toca'){res.pause();return}clearTimeout(lento);$('#leg').textContent='';sec.classList.add('tocando');esp.pause()});
 $('#ops').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tocar(+b.dataset.n===AULAS[at].r?'Isso mesmo. Veja por quê.':'Não é bem assim. Veja.')});
 $('#turma').addEventListener('click',e=>{const b=e.target.closest('button');if(b)abrir(+b.dataset.i,true)});
-res.addEventListener('timeupdate',()=>{const l=AULAS[at].l.find(([x,y])=>res.currentTime>=x&&res.currentTime<y);$('#leg').textContent=l?l[2]:''});
+res.addEventListener('timeupdate',()=>{if(sec.dataset.e!=='toca'||!sec.classList.contains('tocando'))return;const l=AULAS[at].l.find(([x,y])=>res.currentTime>=x&&res.currentTime<y);$('#leg').textContent=l?l[2]:''});
 const seguinte=()=>{for(let n=1;n<=AULAS.length;n++){const i=(at+n)%AULAS.length;if(!vistas.has(i))return i}return -1};
-function acabar(){
-  if(sec.dataset.e!=='toca')return;res.pause();vistas.add(at);rostos[at].classList.add('feita');const a=AULAS[at],s=seguinte();
+function acabar(semFoco){
+  if(sec.dataset.e!=='toca')return;vez++;clearTimeout(lento);res.pause();vistas.add(at);rostos[at].classList.add('feita');const a=AULAS[at],s=seguinte();
   $('#fecho').textContent=a.f;$('#fim').textContent=s<0?'Foram seis perguntas. O curso tem um ano delas.':`Isso é um pedaço da aula de ${a.d}.`;
   const p=$('#prox');p.hidden=s<0;$('.depois a').classList.toggle('vaz',s>=0);if(s>=0){p.textContent='Mais uma, com '+AULAS[s].c;p.dataset.i=s}
-  est('fim');(s<0?$('.depois a'):p).focus({preventScroll:true});
+  est('fim');if(semFoco!==true)(s<0?$('.depois a'):p).focus({preventScroll:true});
 }
 res.addEventListener('ended',acabar);$('#pular').addEventListener('click',acabar);
 $('#prox').addEventListener('click',e=>abrir(+e.currentTarget.dataset.i,true));$('#denovo').addEventListener('click',()=>tocar(''));
-new IntersectionObserver(e=>{if(!e[0].isIntersecting){if(sec.dataset.e==='toca')acabar();esp.pause()}else if(sec.dataset.e==='pergunta'&&!calmo)esp.play().catch(()=>{})},{threshold:.2}).observe(sec);
+new IntersectionObserver(e=>{if(!e[0].isIntersecting){if(sec.dataset.e==='toca')acabar(true);esp.pause()}else if(sec.dataset.e==='pergunta'&&!calmo)esp.play().catch(()=>{})},{threshold:.2}).observe(sec);
 abrir(0);
-/* livros em três colunas que correm com a rolagem */
-const ord=[[4,2,9,14,11,17],[1,5,16,10,7,8],[15,12,3,13,6,4]];
-$('#cols').innerHTML=ord.map(c=>`<div class="col">${c.map(n=>`<button type="button" data-n="${n}" aria-label="${LIVROS[n-1].t}: ver a pergunta"><img src="/t27/img/capa-${nn(n)}.webp" width="640" height="904" loading="lazy" alt=""></button>`).join('')}</div>`).join('');
-const cols=[...document.querySelectorAll('.col')];let t0=0;
-function correr(ms){const r=$('#curso').getBoundingClientRect(),v=innerHeight;if(r.top<v&&r.bottom>0){const p=(v-r.top)/(v+r.height),s=ms/1000;cols.forEach((c,i)=>{const cam=c.offsetHeight-$('#cols').clientHeight,d=i%2?1-p:p;c.style.transform=`translateY(${-(Math.max(0,cam)*(.12+.76*d))+Math.sin(s*.25+i)*14}px)`})}if(!calmo)requestAnimationFrame(correr)}
+/* livros em três colunas sem fim: correm com a rolagem e devagar com o tempo, então todos os 17 passam pela tela */
+const ord=[[1,4,9,14,11,17],[8,2,5,16,10,7],[15,12,3,13,6]],mural=$('#cols');
+const livroBt=(n,copia)=>`<button type="button" data-n="${n}" ${copia?'tabindex="-1" aria-hidden="true"':`aria-label="${LIVROS[n-1].t}: ver a pergunta"`}><img src="/t27/img/capa-${nn(n)}${cel}.webp" width="640" height="904" loading="lazy" alt=""></button>`;
+mural.innerHTML=ord.map(c=>`<div class="col">${[1,0,1].map(k=>c.map(n=>livroBt(n,k)).join('')).join('')}</div>`).join('');
+const cols=[...document.querySelectorAll('.col')],extra=[0,0,0];ultimo=[0,0,0];let antes=0,anda=0,parado=false,fixo=null;
+const volta=c=>(c.offsetHeight+14)/3;
+function correr(ms){
+  const r=$('#curso').getBoundingClientRect(),v=innerHeight,dt=Math.min(64,ms-antes);antes=ms;
+  if(r.top<v&&r.bottom>0){if(!parado&&!calmo)anda+=dt*.02;const p=(v-r.top)/(v+r.height);
+    cols.forEach((c,i)=>{const h=volta(c),y=fixo&&fixo.i===i?fixo.y:(i%2?-1:1)*((calmo?0:p*h*(i%2?(cel?2.6:2.1):1.5))+anda)+extra[i];ultimo[i]=y;c.style.transform=`translateY(${-(fixo&&fixo.i===i?y:((y%h)+h)%h)}px)`})}
+  if(!calmo)requestAnimationFrame(correr)}
 requestAnimationFrame(correr);
-const dlg=$('#livro');
-$('#cols').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=LIVROS[b.dataset.n-1],d=+l.d.slice(2);dlg.innerHTML=`<button class="x" type="button" aria-label="Fechar">×</button><div class="fi"><img src="/t27/img/capa-${nn(l.n)}.webp" alt="Capa do livro ${l.t}"><div><h3 id="lt">${l.q}</h3>${l.p.map(p=>`<p>${p}</p>`).join('')}<p class="d">${l.t}. ${l.a?'Aulas com '+l.a+'.':'Disciplina só de leitura.'} ${FASE==='marco'?'':`Abre em ${d===1?'1º':d} de ${MES[+l.d.slice(0,2)-1]}.`}</p></div></div>`;dlg.showModal();dlg.scrollTop=0});
+mural.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')parado=true});mural.addEventListener('pointerleave',()=>parado=false);
+/* quem anda pelo teclado sempre vê o livro em foco */
+mural.addEventListener('focusin',e=>{const b=e.target.closest('button');if(!b||!b.matches(':focus-visible'))return;solta();parado=true;const c=b.parentElement,i=cols.indexOf(c);fixo={i,y:b.offsetTop-(mural.clientHeight-b.offsetHeight)/2,de:ultimo[i]};requestAnimationFrame(()=>{$('#curso').scrollIntoView({block:'center',behavior:'instant'});if(calmo)correr(0)})});
+function solta(){if(fixo){extra[fixo.i]+=fixo.y-fixo.de;fixo=null}parado=false}
+mural.addEventListener('focusout',solta);
+const dlg=$('#livro'),todos=$('#todos');
+function abrirLivro(n){const l=LIVROS[n-1],d=+l.d.slice(2);dlg.innerHTML=`<button class="x" type="button" aria-label="Fechar">×</button><div class="fi"><img src="/t27/img/capa-${nn(l.n)}.webp" alt="Capa do livro ${l.t}"><div><h3 id="lt">${l.q}</h3>${l.p.map(p=>`<p>${p}</p>`).join('')}<p class="d">${l.t}. ${l.a?'Aulas com '+l.a+'.':'Disciplina só de leitura.'} ${FASE==='marco'?'':`Abre em ${d===1?'1º':d} de ${MES[+l.d.slice(0,2)-1]}.`}</p></div></div>`;dlg.showModal();dlg.scrollTop=0}
+mural.addEventListener('click',e=>{const b=e.target.closest('button');if(b)abrirLivro(+b.dataset.n)});
+$('#ver17').addEventListener('click',()=>{if(!todos.childElementCount)todos.innerHTML='<button class="x" type="button" aria-label="Fechar">×</button><h3>Os 17 livros, na ordem do curso</h3><div class="estante">'+LIVROS.map((l,i)=>`<button type="button" data-n="${i+1}"><img src="/t27/img/capa-${nn(i+1)}-cel.webp" width="640" height="904" loading="lazy" alt=""><span>${l.t}</span></button>`).join('')+'</div>';todos.showModal();todos.scrollTop=0});
+todos.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)abrirLivro(+b.dataset.n);else if(e.target===todos||e.target.closest('.x'))todos.close()});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});
 /* professores */
 const P=[['carlos','carlos','Teólogo, com pós-graduação em Teologia pelo Mackenzie. Advogado.'],['dany','dany','Pedagoga, com pós-graduação em Teologia pelo Mackenzie.'],['luis','luis','Pós-graduado pelo Mackenzie e mestrando em Teologia. Escreve os livros do curso.'],['chris','chris','Teólogo e bacharel em Direito. Faz pós-graduação no Mackenzie.'],['q-karla','karla','Especialista em hebraico e em história de Israel.'],['q-schmitt','schmitt','Teólogo e autor de livros sobre escatologia.']];
