@@ -135,3 +135,4 @@ footer a{margin:0;color:inherit;text-decoration:none}footer a:hover{color:#fff;t
 /* certificado */
 .cert{background:#120C07;color:#E9D9C7;padding-top:clamp(72px,8vw,130px)}.cert .ctxt{display:grid;grid-template-columns:1.1fr 1fr;gap:10px clamp(30px,6vw,110px);padding:0 var(--l);align-items:start}.cert h2{color:var(--luz);grid-row:span 3;font-size:clamp(38px,5.4vw,84px)}.cert p{max-width:34em}.cert .forte{font-size:clamp(20px,1.8vw,27px);line-height:1.35;color:#fff;font-weight:500;letter-spacing:-.015em}.cert p+p{margin-top:8px}.cert .fino{font-size:14px;color:#AE9C87}.cert img{width:100%;height:auto;margin-top:clamp(36px,4vw,60px)}
 @media(max-width:860px){.cert .ctxt{grid-template-columns:1fr}.cert h2{grid-row:auto;margin-bottom:14px}.cert img{margin-top:36px}}
+strong{font-weight:700;color:var(--tinta)}.aula strong,.plat strong,.cert strong,.gente .nota strong,.mat strong{color:#fff}.vozes strong{color:#17120D}
