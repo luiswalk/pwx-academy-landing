@@ -3,7 +3,7 @@
   "redirects": [
     {
       "source": "/PowerAcademy_LandingPage.html",
-      "destination": "/",
+      "destination": "/teologia",
       "permanent": true
     }
   ],

@@ -2,6 +2,7 @@
    Os textos do lançamento já estão escritos no index.html; aqui ficam só os de março. */
 let FASE='lancamento';
 const MARCO={
+ formaturaCurta:'A formatura acontece uma vez por ano, para quem for aprovado nas 17 disciplinas.',
  pe:'Curso online de um ano. Comece quando quiser.',
  curso:'São 17 disciplinas, uma de cada vez, cada uma com o seu livro. O curso dura um ano, contado do dia em que você entra.',
  matricula:'Matrícula aberta',
@@ -327,8 +328,18 @@ $('#ver17').addEventListener('click',()=>{if(!todos.childElementCount)todos.inne
 todos.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)abrirLivro(+b.dataset.n);else if(e.target===todos||e.target.closest('.x'))todos.close()});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))dlg.close()});
 /* professores */
-const P=[['carlos','carlos','Teólogo, com pós-graduação em Teologia pelo Mackenzie. Advogado.'],['dany','dany','Pedagoga, com pós-graduação em Teologia pelo Mackenzie.'],['luis','luis','Pós-graduado pelo Mackenzie e mestrando em Teologia. Escreve os livros do curso.'],['chris','chris','Teólogo e bacharel em Direito. Faz pós-graduação no Mackenzie.'],['q-karla','karla','Especialista em hebraico e em história de Israel.'],['q-schmitt','schmitt','Teólogo e autor de livros sobre escatologia.']];
-$('#rail').innerHTML=P.map(([im,k,c])=>{const i=AULAS.findIndex(a=>a.k===k),a=AULAS[i];return`<article><button type="button" data-i="${i}" aria-label="Responder à pergunta com ${a.c}"><img src="/t27/img/${im}.webp" loading="lazy" alt="${a.n}"><span>${a.q}</span></button><h3>${a.n}</h3><p>${c}</p></article>`}).join('');
+const P=[
+['carlos','carlos','Teólogo e advogado','Fundador da Power Church e autor de sete livros. Pós-graduado em Teologia Bíblica e Sistemática pelo Mackenzie, com MBA em Gestão Estratégica de Negócios e extensão em empreendedorismo no Babson College, nos Estados Unidos.'],
+['dany','dany','Pedagoga e escritora','Fundadora da Power Church. Pós-graduada em Teologia Sistemática pelo Mackenzie e especialista em Psicopedagogia, Neuropsicologia e Docência do Ensino Superior. Tem MBA em Gestão Estratégica de Negócios pelo IBMEC.'],
+['luis','luis','Mestre em Teologia','Coordenador do curso e autor dos livros de cada disciplina. Mestre em Teologia pela FABAPAR e especialista em Teologia Sistemática pelo Mackenzie. Também é engenheiro, com MBA em Engenharia da Qualidade.'],
+['chris','chris','Teólogo','Pós-graduação em Teologia Bíblica e Sistemática pelo Mackenzie e MBA em Inovação e Liderança pela PUC-RS. É bacharel em Direito pela Dom Helder Câmara.'],
+['q-karla','karla','Especialista em hebraico bíblico','Especialista também em história de Israel. Ensina há mais de 18 anos e já fez mais de 120 viagens de estudo ao país.'],
+['q-schmitt','schmitt','Pastor e teólogo','Fundador da Escola de Ensino e Treinamento Profético e autor de Escatologia Apostólica. Antes, atuou por 26 anos como consultor industrial.']];
+$('#rail').innerHTML=P.map(([im,k,cargo,c])=>{const i=AULAS.findIndex(a=>a.k===k),a=AULAS[i],d=LIVROS.filter(l=>l.a===a.n).map(l=>l.t);return`<article><button type="button" data-i="${i}" aria-label="Responder à pergunta com ${a.c}"><img src="/t27/img/${im}.webp" loading="lazy" alt="${a.n}"><span>${a.q}</span></button><h3>${a.n}</h3><p class="cargo">${cargo}</p><p>${c}</p><p class="ens"><b>Ensina</b> ${d.join(', ')}</p></article>`}).join('');
 $('#rail').addEventListener('click',e=>{const b=e.target.closest('button');if(b){abrir(+b.dataset.i,true);sec.scrollIntoView({behavior:calmo?'auto':'smooth'})}});
 /* preço */
 document.querySelectorAll('.chave button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chave button').forEach(x=>x.setAttribute('aria-pressed',x===b));const m=b.dataset.p==='m';$('#valor').innerHTML=m?'<small>12x de</small>R$ 247':'<small>À vista</small>R$ 2.497';$('#valor').style.fontSize=m?'':'clamp(70px,15.5vw,244px)';$('#total').textContent=m?'Total de R$ 2.964, no Pix, boleto ou cartão.':'Você economiza R$ 467.'}));
+/* depoimentos no celular: bolinhas mostram quantos são e onde a pessoa está */
+const vz=$('.vozes'),fg=[...vz.children];$('#bolas').innerHTML=fg.map(()=>'<i></i>').join('');const bl6=[...$('#bolas').children];
+const marca=()=>{const x=vz.scrollLeft,fim=x+vz.clientWidth>=vz.scrollWidth-4,n=fim&&x>0?fg.length-1:fg.reduce((m,f,i)=>Math.abs(f.offsetLeft-fg[0].offsetLeft-x)<Math.abs(fg[m].offsetLeft-fg[0].offsetLeft-x)?i:m,0);bl6.forEach((b,i)=>b.classList.toggle('on',i===n))};
+vz.addEventListener('scroll',marca,{passive:true});marca();
